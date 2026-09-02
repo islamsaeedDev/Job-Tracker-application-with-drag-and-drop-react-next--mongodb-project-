@@ -35,7 +35,7 @@ export default function SignUp() {
         name,
         email,
         password,
-        callbackURL: `${process.env.NEXT_PUBLIC_BASE_URL}/dashboard`,
+        callbackURL: `${process.env.BASE_URL}/dashboard`,
       });
 
       console.log("Sign up response:", result.error);
