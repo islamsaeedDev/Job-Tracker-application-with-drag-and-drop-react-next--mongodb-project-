@@ -17,7 +17,7 @@ import { useState } from "react";
 export default function SignIn() {
   const router = useRouter();
   const [email, setEmail] = useState("eslamsaeed892@gmail.com");
-  const [password, setPassword] = useState("123456789");
+  const [password, setPassword] = useState("12345678");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -28,29 +28,29 @@ export default function SignIn() {
     setError("");
 
     try {
-      const result = await signIn.email({
+      const { data, error } = await signIn.email({
         email,
         password,
+        callbackURL: "/dashboard",
       });
 
-      if (result.error) {
+      if (error) {
         setError(
-          result.error.message ??
+          error.message ??
             "An error occurred during sign in. Please try again.",
         );
+        setLoading(false);
       } else {
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       }
-    } catch (error) {
+    } catch (err: any) {
       setError("An error occurred during sign in. Please try again.");
-    } finally {
       setLoading(false);
     }
   };
+
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
-      {/*  shadcn card component*/}
-
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Sign In</CardTitle>
@@ -58,15 +58,12 @@ export default function SignIn() {
             Sign in to your account to track your job applications
           </CardDescription>
         </CardHeader>
-        {/*  sign in form */}
-        <form className="flex flex-col gap-1 " onSubmit={handleSignIn}>
+        <form className="flex flex-col gap-1" onSubmit={handleSignIn}>
           <CardContent>
             {error && (
-              <>
-                <div className="mb-4 rounded-md bg-red-100 p-1 px-2 text-sm text-red-700">
-                  {error}
-                </div>
-              </>
+              <div className="mb-4 rounded-md bg-red-100 p-1 px-2 text-sm text-red-700">
+                {error}
+              </div>
             )}
 
             <div className="mb-4">
@@ -105,7 +102,7 @@ export default function SignIn() {
               {loading ? "Signing in..." : "Sign In"}
             </Button>
             <p className="text-sm text-muted-foreground">
-              Don't have an account?
+              Don't have an account?{" "}
               <a href="/sign-up" className="text-primary">
                 Sign up
               </a>

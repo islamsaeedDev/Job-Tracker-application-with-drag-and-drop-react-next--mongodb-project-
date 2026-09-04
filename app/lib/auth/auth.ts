@@ -10,10 +10,14 @@ const client = new MongoClient(process.env.MONGODB_URI!);
 const db = client.db();
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL:
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_BASE_URL ||
+    "http://localhost:3000",
 
   trustedOrigins: [
     "http://localhost:3000",
+    "http://127.0.0.1:3000",
     "https://track-jobs-ten.vercel.app",
   ],
 

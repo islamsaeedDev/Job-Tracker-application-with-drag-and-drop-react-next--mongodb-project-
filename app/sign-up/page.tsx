@@ -31,50 +31,44 @@ export default function SignUp() {
     setError("");
 
     try {
-      const result = await signUp.email({
+      const { data, error } = await signUp.email({
         name,
         email,
         password,
         callbackURL: "/dashboard",
       });
 
-      console.log("Sign up response:", result.error);
-
-      if (result.error) {
+      if (error) {
         setError(
-          result.error.message ??
+          error.message ??
             "An error occurred during sign up. Please try again.",
         );
+        setLoading(false);
       } else {
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       }
-    } catch (error) {
+    } catch (err: any) {
       setError("An error occurred during sign up. Please try again.");
-    } finally {
       setLoading(false);
     }
   };
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
-      {/*  shadcn card component*/}
-
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Sign up Create an account</CardTitle>
+          <CardTitle>Sign Up</CardTitle>
           <CardDescription>
             Create your account to track your job applications
           </CardDescription>
         </CardHeader>
 
-        <form className="flex flex-col gap-1 " onSubmit={handleSubmit}>
+        <form className="flex flex-col gap-1" onSubmit={handleSubmit}>
           <CardContent>
             {error && (
-              <>
-                <div className="mb-4 rounded-md bg-red-100 p-1 px-2 text-sm text-red-700">
-                  {error}
-                </div>
-              </>
+              <div className="mb-4 rounded-md bg-red-100 p-1 px-2 text-sm text-red-700">
+                {error}
+              </div>
             )}
 
             <div className="mb-4">
@@ -125,10 +119,10 @@ export default function SignUp() {
           </CardContent>
           <CardFooter className="flex-col gap-2">
             <Button type="submit" className="w-full" disabled={loading}>
-              Sign Up {loading ? "Creating an account ..." : "Sign Up"}
+              {loading ? "Creating account..." : "Sign Up"}
             </Button>
             <p className="text-sm text-muted-foreground">
-              Already have an account?
+              Already have an account?{" "}
               <a href="/sign-in" className="text-primary">
                 Log in
               </a>
